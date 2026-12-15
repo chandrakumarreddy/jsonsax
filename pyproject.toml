@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jsonsax"
+version = "0.1.0"
+description = "A lightweight, dependency-free streaming (SAX-style) JSON parser."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "chandrapenugonda" }]
+keywords = ["json", "streaming", "sax", "parser", "incremental", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Markup",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/chandrapenugonda/jsonsax"
+Repository = "https://github.com/chandrapenugonda/jsonsax"
+Issues = "https://github.com/chandrapenugonda/jsonsax/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pylint>=3", "mypy>=1.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jsonsax"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.pylint."messages control"]
+# The tokenizer is a single cohesive state machine; its method/branch counts
+# are inherent to the algorithm rather than a design smell.
+disable = ["too-many-return-statements", "too-many-branches"]
+
+[tool.mypy]
+strict = true
+files = ["src/jsonsax"]
